@@ -1,0 +1,4 @@
+{
+  "_comment": "Copy this file to slack-channels.json (in the same directory) and replace placeholders with real Slack incoming-webhook URLs. The real file is gitignored.",
+  "dm": "https://hooks.slack.com/services/REPLACE_TEAM_ID/REPLACE_BOT_ID/REPLACE_TOKEN"
+}

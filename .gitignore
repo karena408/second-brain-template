@@ -1,0 +1,24 @@
+.env
+.env.*
+.DS_Store
+
+# Real Slack webhook URLs — keep slack-channels.example.json checked in
+.claude/scripts/slack-channels.json
+
+# Agent persistent memory (per-user state)
+.claude/agent-memory/
+
+# Obsidian local config
+.obsidian/
+
+# Superpowers cache
+.superpowers/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
