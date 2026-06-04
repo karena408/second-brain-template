@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>daily intake · workflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Newsreader:opsz,wght@6..72,300..600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#15120b; --ink-2:#1c1810; --ink-3:#241e13;
+    --paper:#ece1cb; --paper-dim:#b3a588; --paper-faint:#8a7f68;
+    --line:rgba(236,225,203,.12);
+    --marigold:#e8b14c; --marigold-soft:rgba(232,177,76,.13);
+    --display:"Fraunces",Georgia,serif;
+    --body:"Newsreader",Georgia,serif;
+    --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);
+    font-size:18px;line-height:1.6;font-weight:350;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(120% 75% at 88% -12%, rgba(232,177,76,.10), transparent 55%)}
+  body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+  ::selection{background:var(--marigold);color:#1a1408}
+  code{font-family:var(--mono);font-size:.82em;color:var(--marigold);background:var(--marigold-soft);padding:1px 5px;border-radius:4px}
+
+  /* hero */
+  .hero{padding:clamp(60px,10vw,120px) 0 clamp(30px,5vw,52px)}
+  .kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--marigold);margin:0 0 20px}
+  h1{font-family:var(--display);font-weight:600;font-optical-sizing:auto;
+    font-size:clamp(40px,8vw,82px);line-height:.97;letter-spacing:-.02em;margin:0;text-wrap:balance}
+  h1 em{font-style:italic;font-weight:400}
+  .lede{font-size:clamp(18px,2.3vw,22px);line-height:1.5;max-width:48ch;color:var(--paper);margin:26px 0 0;font-weight:350}
+  .lede b{color:var(--marigold);font-weight:500}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+  .chip{font-family:var(--mono);font-size:11.5px;color:var(--paper-dim);border:1px solid var(--line);
+    border-radius:999px;padding:6px 12px;background:var(--ink-2)}
+  .chip b{color:var(--paper);font-weight:500}
+  .hero>*{animation:rise .85s both cubic-bezier(.2,.7,.2,1)}
+  .hero h1{animation-delay:.07s}.hero .lede{animation-delay:.16s}.hero .meta{animation-delay:.26s}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+  /* tldr */
+  .tldr{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    display:flex;gap:20px;align-items:center;padding:26px 0;margin:8px 0 0}
+  .tldr .a{font-family:var(--mono);font-size:clamp(34px,6vw,52px);color:var(--marigold);line-height:.8;font-weight:700}
+  .tldr p{margin:0;font-family:var(--display);font-weight:380;font-size:clamp(18px,2.5vw,24px);line-height:1.34;letter-spacing:-.01em;text-wrap:balance}
+
+  /* section label */
+  .lab{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--paper-faint);
+    margin:clamp(48px,7vw,80px) 0 26px;display:flex;align-items:center;gap:14px}
+  .lab::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* pipeline */
+  .flow{position:relative}
+  .flow::before{content:"";position:absolute;left:18px;top:8px;bottom:34px;width:2px;
+    background:linear-gradient(180deg,var(--marigold),rgba(232,177,76,.12))}
+  .step{position:relative;padding:0 0 22px 56px}
+  .step .n{position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:15px;
+    color:var(--ink);background:var(--marigold);box-shadow:0 0 0 5px var(--ink)}
+  .step h3{font-family:var(--display);font-weight:560;font-size:20px;margin:5px 0 7px;letter-spacing:-.01em}
+  .step h3 .v{color:var(--marigold)}
+  .step p{margin:0;color:var(--paper-dim);font-size:16px;line-height:1.5}
+  .io{font-family:var(--mono);font-size:11px;color:var(--paper-faint);margin-top:8px}
+  .io b{color:var(--paper-dim);font-weight:500}
+  .coda{font-family:var(--mono);font-size:12.5px;color:var(--paper-faint);
+    border-left:2px solid var(--line);padding:8px 0 8px 16px;margin-left:56px}
+  .coda b{color:var(--paper-dim);font-weight:500}
+
+  /* routing */
+  .route{display:grid;grid-template-columns:auto 1fr;gap:1px 0;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .route div{background:var(--ink-2);padding:11px 16px;display:flex;align-items:center}
+  .route .k{font-family:var(--mono);font-size:13px;color:var(--paper);gap:9px;border-right:1px solid var(--line)}
+  .route .k::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--marigold);margin-right:9px;flex:none}
+  .route .vv{color:var(--paper-dim);font-size:15px}
+  .iron{margin-top:16px;font-family:var(--display);font-style:italic;font-size:17px;color:var(--paper)}
+  .iron b{font-style:normal;color:var(--marigold);font-weight:600}
+
+  /* chain */
+  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--mono);font-size:13px}
+  .chain .node{background:var(--ink-2);border:1px solid var(--line);border-radius:8px;padding:9px 13px;color:var(--paper-dim)}
+  .chain .node b{color:var(--marigold);font-weight:500}
+  .chain .ar{color:var(--marigold);font-weight:700}
+
+  footer{margin:clamp(50px,8vw,90px) 0 70px;padding-top:22px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:12px;color:var(--paper-faint)}
+  footer b{color:var(--paper-dim);font-weight:500}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <p class="kicker">second brain · knowledge-base/</p>
+    <h1>The daily intake <em>workflow</em></h1>
+    <p class="lede">One agent — <code>intake-processor</code> — turns a day's raw notes into a filed, cross-linked wiki, then hands you <b>tomorrow's plan.</b></p>
+    <div class="meta">
+      <span class="chip">trigger · <b>morning schedule / "process today's intake"</b></span>
+      <span class="chip">in · <b>knowledge-base/daily-intake/</b></span>
+      <span class="chip">out · <b>the wiki + a Slack morning prime</b></span>
+    </div>
+  </section>
+
+  <div class="tldr">
+    <div class="a">↳</div>
+    <p>Drop notes in → every line is filed into the right wiki page, your priorities are rewritten, the raw dump is archived as a digest, and you get a prioritized DM for tomorrow.</p>
+  </div>
+
+  <p class="lab">the pipeline</p>
+  <div class="flow">
+
+    <div class="step">
+      <div class="n">1</div>
+      <h3><span class="v">Route</span> every line</h3>
+      <p>Reads the whole intake file, then files each bullet — verbatim — into its project page, person, idea, or knowledge note. Regenerates the <code>Highest-priority right now</code> synthesis.</p>
+      <div class="io"><b>in</b> intake file &nbsp;→&nbsp; <b>out</b> project pages + priorities.md</div>
+    </div>
+
+    <div class="step">
+      <div class="n">2</div>
+      <h3><span class="v">Archive</span> as a digest</h3>
+      <p>Writes <code>wiki/digest/&lt;date&gt;-intake-digest.md</code> — Urgent + Outstanding action items, with the original notes pasted verbatim at the bottom.</p>
+      <div class="io"><b>in</b> routed notes &nbsp;→&nbsp; <b>out</b> dated digest</div>
+    </div>
+
+    <div class="step">
+      <div class="n">3</div>
+      <h3><span class="v">Clear</span> the inbox</h3>
+      <p>Deletes the original intake file — but only after verifying the digest exists and captured the raw notes.</p>
+      <div class="io"><b>in</b> verified digest &nbsp;→&nbsp; <b>out</b> empty inbox</div>
+    </div>
+
+    <div class="step">
+      <div class="n">4</div>
+      <h3><span class="v">Seed</span> tomorrow</h3>
+      <p>Builds tomorrow's stub from priorities: <code>🎯 top of mind</code> → <code>⚡ urgent by project</code> → <code>🤝 follow-ups</code>, with a braindump zone below.</p>
+      <div class="io"><b>in</b> priorities.md &nbsp;→&nbsp; <b>out</b> next-day stub</div>
+    </div>
+
+    <div class="step">
+      <div class="n">5</div>
+      <h3><span class="v">Catalog</span> manual pages</h3>
+      <p>Finds pages you wrote by hand today and adds them to <code>index.md</code> + <code>HOME.md</code> — only inside their marker regions.</p>
+      <div class="io"><b>in</b> today's manual pages &nbsp;→&nbsp; <b>out</b> index + HOME rows</div>
+    </div>
+
+    <div class="step">
+      <div class="n">6</div>
+      <h3><span class="v">DM</span> the morning prime</h3>
+      <p>Posts the slim slice — top of mind + follow-ups — to your Slack DM via <code>post_to_slack.py --only-marked</code>. Best-effort; never blocks the rest.</p>
+      <div class="io"><b>in</b> next-day stub &nbsp;→&nbsp; <b>out</b> Slack DM</div>
+    </div>
+
+  </div>
+  <div class="coda"><b>then:</b> refresh <code>hotcache.md</code> · append an <code>ingest</code> entry to <code>log.md</code> · update its own memory · reply with a diff summary.</div>
+
+  <p class="lab">where each line lands</p>
+  <div class="route">
+    <div class="k">Task</div><div class="vv">project page → <code>Urgent / Do / Do eventually</code></div>
+    <div class="k">Decision · question</div><div class="vv">project → <code>Additional notes</code></div>
+    <div class="k">Completed</div><div class="vv">project → <code>Completed</code></div>
+    <div class="k">Person</div><div class="vv"><code>wiki/people/</code> + Follow-ups owed</div>
+    <div class="k">Idea · thought</div><div class="vv"><code>wiki/ideas/</code></div>
+    <div class="k">Source</div><div class="vv"><code>wiki/knowledge/Reading/</code></div>
+    <div class="k">Concept · research</div><div class="vv"><code>wiki/knowledge/Research/</code> · <code>/Courses/</code></div>
+  </div>
+  <p class="iron"><b>One rule:</b> your phrasing goes in verbatim — never paraphrased.</p>
+
+  <p class="lab">how it's wired here</p>
+  <div class="chain">
+    <span class="node"><b>granola_dump.py</b> (cron)</span>
+    <span class="ar">→</span>
+    <span class="node">your braindump</span>
+    <span class="ar">→</span>
+    <span class="node"><b>intake-processor</b> files it</span>
+    <span class="ar">→</span>
+    <span class="node"><code>/evening-pass</code> runs the pass</span>
+  </div>
+
+  <footer>
+    <b>daily intake workflow</b> — as configured in this repo · .claude/agents/daily-ingest.md
+  </footer>
+
+</div>
+</body>
+</html>

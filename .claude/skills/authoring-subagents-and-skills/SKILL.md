@@ -62,7 +62,7 @@ description: Use when... (triggering conditions only — never summarize the wor
 
 | Bad | Good |
 |---|---|
-| `Processes intake forms by reading and routing to projects, ideas, and people.` (summarizes workflow) | `Use when a new daily intake file lands in obsidian-brain/daily-intake/ and needs routing.` |
+| `Processes intake forms by reading and routing to projects, ideas, and people.` (summarizes workflow) | `Use when a new daily intake file lands in knowledge-base/daily-intake/ and needs routing.` |
 | `Drafts outreach in the user's voice.` (describes what it does) | `Use when drafting external outreach for the user — email, Slack, LinkedIn, X.` |
 
 ## Aware body
@@ -72,7 +72,7 @@ When drafting the system prompt body, fold in only what's relevant to the agent'
 - **Action rule** — auto-OK for internal/wiki edits; always draft + ask before external messages, scheduling, or anything touching sensitive stakeholders (as defined in `me.md`).
 - **Daily intake** — if the agent processes intake forms, reference the routing rules in the existing `daily-ingest` agent and never modify the source form.
 - **Voice** — if drafting content, reference the channel-adaptive voice section in `claude.md`. Preserve raw thoughts verbatim.
-- **Logging** — if the agent makes state changes, append `[YYYY-MM-DD] op | summary` to `obsidian-brain/wiki/log.md`.
+- **Logging** — if the agent makes state changes, append `[YYYY-MM-DD] op | summary` to `knowledge-base/wiki/log.md`.
 
 ## Write to disk
 

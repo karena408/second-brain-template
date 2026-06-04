@@ -1,6 +1,6 @@
 # Projects
 
-All active initiatives at a glance. Deep state for each lives at `obsidian-brain/wiki/projects/<Project-Name>.md`.
+All active initiatives at a glance. Deep state for each lives at `knowledge-base/wiki/projects/<Project-Name>.md`.
 
 | Project | Category | Status | Next action | Owner | Risk |
 |---|---|---|---|---|---|

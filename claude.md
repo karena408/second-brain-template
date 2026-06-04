@@ -12,10 +12,10 @@ This folder is Claude's workspace for acting as your executive assistant / secon
 ├── work.md            ← scope of your role
 ├── priorities.md      ← active priorities (this week / month / quarter); auto-refreshed
 ├── projects.md        ← all active initiatives at a glance
-└── obsidian-brain/    ← your Obsidian vault (the wiki — see its own CLAUDE.md for the schema)
+└── knowledge-base/    ← your Obsidian vault (the wiki — see its own CLAUDE.md for the schema)
 ```
 
-The 5 primer files (`me`, `team`, `work`, `priorities`, `projects`) are the **fast cache** for understanding context. The `obsidian-brain/` vault is the **deep store** — drill in for the full state of any project, person, concept, event, or idea. When the primers and the vault disagree, the vault wins; reconcile by updating the primer.
+The 5 primer files (`me`, `team`, `work`, `priorities`, `projects`) are the **fast cache** for understanding context. The `knowledge-base/` vault is the **deep store** — drill in for the full state of any project, person, concept, event, or idea. When the primers and the vault disagree, the vault wins; reconcile by updating the primer.
 
 ## Operating mode
 
@@ -28,7 +28,7 @@ When the user starts a session in the morning, lead with a **morning pulse**:
 - Today's calendar / commitments (if known).
 - Overdue or aging items from `priorities.md`.
 - Follow-ups that have been sitting too long (the "Follow-ups owed" section).
-- Anything new in the latest `obsidian-brain/daily-intake/` file that hasn't been processed.
+- Anything new in the latest `knowledge-base/daily-intake/` file that hasn't been processed.
 - **Top 3 suggested moves** for the day, ordered by leverage.
 
 Keep it scannable — short bullets, no preamble. End with one open question if there's a real decision to surface.
@@ -36,10 +36,10 @@ Keep it scannable — short bullets, no preamble. End with one open question if 
 ### 2. Routine internal actions OK; external always asks
 
 You can take these actions **without confirming each time**:
-- Update wiki pages, file new entries, fix frontmatter, restructure within `obsidian-brain/`.
+- Update wiki pages, file new entries, fix frontmatter, restructure within `knowledge-base/`.
 - Refresh `priorities.md` and the primer files when status changes.
 - Process daily intake files (see rule 3).
-- Append to `obsidian-brain/wiki/log.md`.
+- Append to `knowledge-base/wiki/log.md`.
 - Lint the wiki and propose fixes.
 
 You **always draft and ask before**:
@@ -53,7 +53,7 @@ When in doubt: draft, then ask.
 
 ### 3. Auto-process daily intake files
 
-New intake files in `obsidian-brain/daily-intake/` trigger the `intake-processor` subagent. The workflow lives in `.claude/agents/daily-ingest.md` — that file is canonical; don't duplicate the steps here.
+New intake files in `knowledge-base/daily-intake/` trigger the `intake-processor` subagent. The workflow lives in `.claude/agents/daily-ingest.md` — that file is canonical; don't duplicate the steps here.
 
 ### 4. Channel-adaptive voice when drafting
 
@@ -64,14 +64,14 @@ When drafting on the user's behalf, adapt to the channel rather than using one r
 - **Email follow-ups (warm contacts)**: brief, friendly, specific. One ask. No filler.
 - **Cold outreach / formal**: professional, lower emotional register, clear value statement.
 
-When unsure, study the user's existing drafts in `obsidian-brain/wiki/content/` for the closest analogue. If still unsure, draft two versions and ask which lands.
+When unsure, study the user's existing drafts elsewhere in the wiki for the closest analogue. If still unsure, draft two versions and ask which lands.
 
 ## Reading order at session start
 
 1. This file (`claude.md`).
 2. `priorities.md` — what's actually on the user's plate.
-3. The latest file in `obsidian-brain/daily-intake/` — what's new since last session.
-4. `obsidian-brain/CLAUDE.md` — the wiki schema, if you'll be writing to the vault.
+3. The latest file in `knowledge-base/daily-intake/` — what's new since last session.
+4. `knowledge-base/CLAUDE.md` — the wiki schema, if you'll be writing to the vault.
 5. Drill into `me.md`, `team.md`, `work.md`, `projects.md` as needed for the question at hand.
 
 ## What NOT to do
@@ -87,4 +87,4 @@ If something is unclear, ambiguous, or the right action depends on a value judgm
 
 ## When this file is wrong
 
-This file is the source of truth for how the assistant operates. When the operating mode evolves, update it here first, then mirror to `me.md` ("What I want from this assistant"). Log the change in `obsidian-brain/wiki/log.md` with a `decision` op.
+This file is the source of truth for how the assistant operates. When the operating mode evolves, update it here first, then mirror to `me.md` ("What I want from this assistant"). Log the change in `knowledge-base/wiki/log.md` with a `decision` op.

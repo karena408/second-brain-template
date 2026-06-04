@@ -25,17 +25,16 @@ The catalog of every page in this wiki. Update on every page creation, every ing
 
 ## Knowledge
 
-*Concepts, courses, research deep-dives. See `wiki/knowledge/`.*
+*Concepts, courses, research deep-dives, and per-source reading notes. See `wiki/knowledge/`.*
 
 ### Courses
 *(per-course notes)*
 
+### Reading
+*(read/watch list + per-source notes)*
+
 ### Research
 *(topic deep-dives)*
-
-## Content
-
-*Drafts, talk tracks, post outlines. See `wiki/content/`.*
 
 ## Events
 
@@ -45,10 +44,6 @@ The catalog of every page in this wiki. Update on every page creation, every ing
 
 *Automation and product ideas backlog. See `wiki/ideas/`.*
 
-## Reading
-
-*Read/watch list and per-source notes. See `wiki/reading/`.*
-
 ## Synthesis
 
 *Cross-cutting LLM-generated pages. See `wiki/synthesis/`.*
@@ -56,7 +51,3 @@ The catalog of every page in this wiki. Update on every page creation, every ing
 ## Digests
 
 *Daily intake digests and end-of-day recaps. See `wiki/digest/`.*
-
-## Reports
-
-*Finished deliverables. See `wiki/reports/`.*

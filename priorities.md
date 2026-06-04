@@ -1,6 +1,6 @@
 # Priorities
 
-Auto-refreshed by the `intake-processor` agent each time a new daily intake file is processed. This file mirrors the structure of `obsidian-brain/wiki/projects/` (category → project → urgent items only). Full project state lives on each project page.
+Auto-refreshed by the `intake-processor` agent each time a new daily intake file is processed. This file mirrors the structure of `knowledge-base/wiki/projects/` (category → project → urgent items only). Full project state lives on each project page.
 
 ---
 

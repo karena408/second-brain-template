@@ -16,7 +16,7 @@ LLM-maintained knowledge base for the user's work and life. Read this first ever
 ## 1. Vault layout
 
 ```
-obsidian-brain/
+knowledge-base/
 ├── CLAUDE.md             ← this file (the schema)
 ├── HOME.md               ← human-facing dashboard; you update on status changes
 ├── daily-intake/         ← the user's braindumps; processed by intake-processor (see §2)
@@ -28,12 +28,10 @@ obsidian-brain/
     ├── people/           ← person & org pages (CRM-shaped)
     ├── knowledge/        ← concept & research pages
     │   ├── Courses/      ← per-course notes
+    │   ├── Reading/      ← read/watch list + per-source notes
     │   └── Research/     ← topic deep-dives
-    ├── content/          ← drafts, talk tracks, post outlines
     ├── events/           ← per-event notes
     ├── ideas/            ← automation & product ideas backlog
-    ├── reading/          ← read/watch list + per-source notes
-    ├── reports/          ← finished deliverables (.docx, .pdf)
     ├── synthesis/        ← cross-cutting LLM-generated pages
     └── digest/           ← daily intake digests + end-of-day recaps
 ```
@@ -53,12 +51,9 @@ Two binding principles: never alter the user's words inside the `## Raw Notes (o
 
 - **projects/** — state of an initiative (status, next actions, decisions, related people).
 - **people/** — who someone is and the context with them (CRM-shaped: role, last touchpoint, follow-ups).
-- **knowledge/** — durable subject matter. Courses (per-course notes) + Research (topic deep-dives).
-- **content/** — drafts and reusable creative material (blog, social, talks, demos).
+- **knowledge/** — durable subject matter. Courses (per-course notes), Reading (read/watch queue + per-source annotated pages), Research (topic deep-dives).
 - **events/** — per-event notes. Use `events/Template.md`. Cross-link people → `people/`, ideas surfaced → `ideas/`.
 - **ideas/** — backlog of automation & product ideas. Triage weekly: ripe → `projects/`; stale → archive.
-- **reading/** — read/watch queue + per-source annotated pages.
-- **reports/** — finished exported deliverables. Don't edit directly.
 - **synthesis/** — cross-cutting LLM-generated pages (comparisons, theses, briefings).
 - **digest/** — daily intake digests (from `intake-processor`) and end-of-day recaps (from `event-recap`).
 
@@ -93,7 +88,7 @@ tags: [<1-5 short kebab-case tags>]
 Append type/status/updated and entity-specific fields below the seven defaults:
 
 ```yaml
-type: project | person | concept | course | event | idea | content | reading | synthesis | report
+type: project | person | concept | course | event | idea | reading | synthesis
 status: active | paused | planning | idea | done | archived   # for projects / ideas
 updated: 2026-05-08
 ```
@@ -127,7 +122,7 @@ When the user pastes a URL, transcript, image, or asks you to ingest a source:
 
 1. Read the source carefully (fetch URLs, view images).
 2. Discuss takeaways before writing — propose where it should land, invite redirect.
-3. Substantive sources → `wiki/reading/<source>.md`. Trivially short clippings can be inline citations on existing pages.
+3. Substantive sources → `wiki/knowledge/Reading/<source>.md`. Trivially short clippings can be inline citations on existing pages.
 4. Update related entity/concept pages (one source typically touches 5–15). Add new pages where the source surfaces a new person/concept/idea.
 5. Flag contradictions — note both with dates and citations, tell the user. Don't silently overwrite.
 6. Update `wiki/index.md` and append to `wiki/log.md`.

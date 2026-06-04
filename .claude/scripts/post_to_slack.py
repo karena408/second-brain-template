@@ -2,7 +2,10 @@
 """Post a file's contents to a Slack channel via an incoming webhook.
 
 Usage:
-  python3 post_to_slack.py <file-path> <channel-name> [--until=<marker>] [--no-mrkdwn]
+  python3 post_to_slack.py <file-path> <channel-name> [--until=<marker>] [--only-marked] [--no-mrkdwn]
+
+Pass --only-marked to send only the content inside <!-- slack:start --> / <!-- slack:end -->
+regions (a "morning prime" subset). Exits non-zero if the file has no such regions.
 
 By default, content is converted from common markdown to Slack mrkdwn:
   - **bold** → *bold*
@@ -23,6 +26,9 @@ from pathlib import Path
 from typing import Callable, Optional, Tuple
 
 SLACK_MAX_BYTES = 40000
+
+SLACK_START_MARKER = "<!-- slack:start -->"
+SLACK_END_MARKER = "<!-- slack:end -->"
 
 HttpFn = Callable[[urllib.request.Request, int], object]
 
@@ -48,12 +54,45 @@ def resolve_webhook(channels: dict, channel_name: str) -> str:
     return channels[channel_name]
 
 
-def read_file_content(file_path: Path, until_marker: Optional[str]) -> str:
-    """Read a file. If until_marker is given, return content up to (but not including) the
-    first line whose stripped content equals the marker. Otherwise return the whole file."""
+def extract_marked_regions(text: str) -> str:
+    """Return only the lines inside <!-- slack:start --> / <!-- slack:end --> pairs,
+    with one blank line between regions. Empty string if no complete pair is found.
+    Marker lines must be alone on their line (leading/trailing whitespace is ignored)."""
+    regions = []
+    current = None
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped == SLACK_START_MARKER:
+            current = []
+            continue
+        if stripped == SLACK_END_MARKER:
+            if current is not None:
+                regions.append("\n".join(current).strip("\n"))
+                current = None
+            continue
+        if current is not None:
+            current.append(line)
+    return "\n\n".join(r for r in regions if r.strip())
+
+
+def read_file_content(file_path: Path, until_marker: Optional[str], only_marked: bool = False) -> str:
+    """Read a file and return the slice to send.
+
+    - only_marked=True: return only the content inside <!-- slack:start -->/<!-- slack:end -->
+      regions. Raises ValueError if there are none. Takes precedence over until_marker.
+    - until_marker set: return content up to (but not including) the first line whose stripped
+      content equals the marker.
+    - otherwise: return the whole file."""
     if not file_path.exists():
         raise FileNotFoundError(f"file not found: {file_path}")
     text = file_path.read_text(encoding="utf-8")
+    if only_marked:
+        marked = extract_marked_regions(text)
+        if not marked.strip():
+            raise ValueError(
+                f"no {SLACK_START_MARKER}/{SLACK_END_MARKER} regions found in {file_path}"
+            )
+        return marked
     if until_marker is None:
         return text
     out_lines = []
@@ -173,6 +212,12 @@ def main(argv: Optional[list] = None, http_fn: Optional[HttpFn] = None) -> int:
         help="If set, send content up to (but not including) the first line whose stripped value matches this marker.",
     )
     parser.add_argument(
+        "--only-marked",
+        dest="only_marked",
+        action="store_true",
+        help="Send only content inside <!-- slack:start -->/<!-- slack:end --> regions; exit non-zero if none.",
+    )
+    parser.add_argument(
         "--no-mrkdwn",
         dest="no_mrkdwn",
         action="store_true",
@@ -202,8 +247,11 @@ def main(argv: Optional[list] = None, http_fn: Optional[HttpFn] = None) -> int:
         return 1
 
     try:
-        content = read_file_content(Path(args.file_path), args.until_marker)
+        content = read_file_content(Path(args.file_path), args.until_marker, args.only_marked)
     except FileNotFoundError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    except ValueError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
 
